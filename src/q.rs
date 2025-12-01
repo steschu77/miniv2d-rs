@@ -295,13 +295,14 @@ impl Q {
 #[cfg(test)]
 mod test {
     use super::*;
+    use crate::assert_float_eq;
     use std::f32::consts::PI;
 
     #[test]
     fn test_axis_angle() {
         let axis = V3::new([1.0, 1.0, 1.0]).norm();
         let q = Q::from_axis_angle(&axis, PI);
-        assert_eq!(q.length(), 1.0);
+        assert_float_eq!(q.length(), 1.0);
     }
 
     #[test]
